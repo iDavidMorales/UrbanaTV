@@ -58,6 +58,8 @@
       content: String(f.content),
       image_url: f.image_url || '',
       article_type: f.article_type === 'evento' ? 'evento' : 'articulo',
+      source: String(f.source || '').slice(0, 120) || null,
+      source_url: String(f.source_url || '').slice(0, 500) || null,
       display_date: isoDate(f.display_date),
       created_at: now,
       author: localUserName() || 'Comunidad',
@@ -260,6 +262,8 @@
     const contentEl = $(o.contentId);
     const typeEl = $(o.typeId);
     const dateEl = $(o.dateId);
+    const sourceEl = o.sourceId ? $(o.sourceId) : null;
+    const sourceUrlEl = o.sourceUrlId ? $(o.sourceUrlId) : null;
     const imageEl = $(o.imageId);
     const preview = o.previewId ? $(o.previewId) : null;
     const previewImg = o.previewImgId ? $(o.previewImgId) : null;
@@ -273,6 +277,8 @@
       if (descEl) descEl.value = ob.description || '';
       if (contentEl) contentEl.value = ob.content || '';
       if (typeEl) typeEl.value = ob.article_type || 'articulo';
+      if (sourceEl) sourceEl.value = ob.source || '';
+      if (sourceUrlEl) sourceUrlEl.value = ob.source_url || '';
       if (dateEl && ob.display_date) dateEl.value = String(ob.display_date).slice(0, 10);
       if (typeEl) typeEl.dispatchEvent(new Event('change'));
       if (imageEl) imageEl.value = '';
@@ -316,7 +322,9 @@
           say('Subiendo portada a Vercel Blob…');
           image_url = await uploadToBlob(file, 'news/covers/' + cleanFileName(file.name));
         }
-        const base = buildArticle({ title, description, content, article_type: type, display_date: dateVal, image_url });
+        const source = sourceEl ? sourceEl.value.trim() : '';
+        const source_url = sourceUrlEl ? sourceUrlEl.value.trim() : '';
+        const base = buildArticle({ title, description, content, article_type: type, display_date: dateVal, image_url, source, source_url });
         const object = resumed
           ? Object.assign({}, base, { id: resumed.object.id, slug: resumed.object.slug, created_at: resumed.object.created_at })
           : base;

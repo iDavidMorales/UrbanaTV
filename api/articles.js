@@ -32,6 +32,12 @@ function listView(a) {
     description: a.description,
     image_url: a.image_url || null,
     article_type: a.article_type || 'articulo',
+    // Modelo mixto (19 nov 2026): Urbana TV recopila notas de distintos medios.
+    // Cada nota puede llevar su fuente: `source` (nombre del medio) y
+    // `source_url` (enlace original). Si no hay fuente, quedan en null y la
+    // portada/lista simplemente no muestran línea de fuente (nunca se inventa).
+    source: a.source || null,
+    source_url: a.source_url || null,
     display_date: a.display_date || null,
     created_at: a.created_at,
     author: a.author || 'Comunidad',
