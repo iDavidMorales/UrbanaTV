@@ -29,3 +29,26 @@ UrbanaTV ya no usa Neon ni ninguna base de datos:
 Importa `iDavidMorales/UrbanaTV` como proyecto nuevo desde Vercel; selecciona framework `Other` (sitio estático), sin build command y con directorio raíz `./`. Publica. Variables de entorno: `AUTH_SECRET` (valida sesiones ya emitidas) y `BLOB_READ_WRITE_TOKEN` (lo pone Vercel al conectar el store de Blob). No se necesita ninguna base de datos.
 
 © UrbanaTV.
+
+## API pública de contenido · JSON & RSS
+
+UrbanaTV expone un feed público para integrar contenido en otros sitios:
+
+- Catálogo completo JSON: `https://urbanatv.vercel.app/api/content?format=json`
+- RSS XML: `https://urbanatv.vercel.app/api/content?format=rss`
+- Videos: `https://urbanatv.vercel.app/api/content?type=videos`
+- Noticias: `https://urbanatv.vercel.app/api/content?type=articles`
+- Eventos: `https://urbanatv.vercel.app/api/content?type=events`
+- Música: `https://urbanatv.vercel.app/api/content?type=music`
+
+Parámetros: `format=json|rss`, `type=all|videos|articles|events|music`, `q` para buscar, `limit` (máximo 200) y `offset` para paginar. La API habilita CORS y cache público breve. El feed no incluye datos de usuarios, comentarios privados, sesiones ni progreso.
+
+Los artículos se leen de `data/articles.json`; la música usa el catálogo público existente de `/api/tracks?catalog=1` (JSON semilla + índice de Blob); el catálogo inicial de videos está versionado en `data/videos.json`. Para que los nuevos videos añadidos desde el navegador también se publiquen en este feed, deberán guardarse en ese archivo o migrar el alta a un endpoint persistente: localStorage no es visible desde el servidor.
+
+Ejemplo:
+
+```js
+const response = await fetch("https://urbanatv.vercel.app/api/content?type=articles");
+const feed = await response.json();
+feed.items.forEach(item => console.log(item.title, item.url));
+```
