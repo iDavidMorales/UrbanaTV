@@ -32,7 +32,7 @@ async function loadVideos() {
   const data=await readJson('data/videos.json',{videos:[]});
   return (Array.isArray(data.videos)?data.videos:[])
     .filter(v=>/^[\w-]{11}$/.test(String(v.id||'')))
-    .map(v=>({id:String(v.id),title:clean(v.title,240),artist:clean(v.artist,160),category:clean(v.category||'Audiovisual',100),description:clean(v.description,1200),start:Math.max(0,Number(v.start)||0),url:'https://www.youtube.com/watch?v='+encodeURIComponent(v.id),embed_url:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.id),thumbnail:'https://img.youtube.com/vi/'+encodeURIComponent(v.id)+'/hqdefault.jpg',platform:'YouTube',source:'UrbanaTV'}))
+    .map(v=>({id:String(v.id),title:clean(v.title,240),artist:clean(v.artist,160),category:clean(v.category||'Audiovisual',100),description:clean(v.description,1200),start:Math.max(0,Number(v.start)||0),url:'https://www.youtube.com/watch?v='+encodeURIComponent(v.id),embed_url:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.id),thumbnail:'https://img.youtube.com/vi/'+encodeURIComponent(v.id)+'/hqdefault.jpg',platform:'YouTube',type:'video',source:'UrbanaTV'}))
     .filter(v=>v.title);
 }
 async function loadMusic() {
