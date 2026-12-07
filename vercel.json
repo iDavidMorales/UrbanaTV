@@ -2,7 +2,55 @@
   "rewrites": [
     {
       "source": "/api/music/catalog",
-      "destination": "/api/tracks?catalog=1"
+      "destination": "/api/index?route=tracks&catalog=1"
+    },
+    {
+      "source": "/api/articles",
+      "destination": "/api/index?route=articles"
+    },
+    {
+      "source": "/api/auth-email",
+      "destination": "/api/index?route=auth-email"
+    },
+    {
+      "source": "/api/code",
+      "destination": "/api/index?route=code"
+    },
+    {
+      "source": "/api/content",
+      "destination": "/api/index?route=content"
+    },
+    {
+      "source": "/api/go-map",
+      "destination": "/api/index?route=go-map"
+    },
+    {
+      "source": "/api/go-search",
+      "destination": "/api/index?route=go-search"
+    },
+    {
+      "source": "/api/local",
+      "destination": "/api/index?route=local"
+    },
+    {
+      "source": "/api/social",
+      "destination": "/api/index?route=social"
+    },
+    {
+      "source": "/api/tracks",
+      "destination": "/api/index?route=tracks"
+    },
+    {
+      "source": "/api/upload",
+      "destination": "/api/index?route=upload"
+    },
+    {
+      "source": "/api/video-analytics",
+      "destination": "/api/index?route=video-analytics"
+    },
+    {
+      "source": "/api/weather",
+      "destination": "/api/index?route=weather"
     },
     {
       "source": "/ver",
@@ -22,7 +70,7 @@
     },
     {
       "source": "/noticias/:slug",
-      "destination": "/api/articles?render=1&slug=:slug"
+      "destination": "/api/index?route=articles&render=1&slug=:slug"
     },
     {
       "source": "/videos/:slug",
