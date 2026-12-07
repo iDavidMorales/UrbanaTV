@@ -31,7 +31,7 @@ async function loadArticles() {
 async function loadVideos() {
   const data=await readJson('data/videos.json',{videos:[]});
   return (Array.isArray(data.videos)?data.videos:[])
-    .filter(v=>/^[\\w-]{11}$/.test(String(v.id||'')))
+    .filter(v=>/^[\w-]{11}$/.test(String(v.id||'')))
     .map(v=>({id:String(v.id),title:clean(v.title,240),artist:clean(v.artist,160),category:clean(v.category||'Audiovisual',100),description:clean(v.description,1200),start:Math.max(0,Number(v.start)||0),url:'https://www.youtube.com/watch?v='+encodeURIComponent(v.id),embed_url:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.id),thumbnail:'https://img.youtube.com/vi/'+encodeURIComponent(v.id)+'/hqdefault.jpg',platform:'YouTube',source:'UrbanaTV'}))
     .filter(v=>v.title);
 }
@@ -40,7 +40,7 @@ async function loadMusic() {
     const r=await fetch(ORIGIN+'/api/tracks?catalog=1&limit=200&sort=newest',{headers:{Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(9000)});
     if(!r.ok) throw new Error('music_feed_unavailable');
     const data=await r.json();
-    return (Array.isArray(data.tracks)?data.tracks:[]).map(t=>({id:clean(t.id,100),title:clean(t.title,180),artist:clean(t.artist,160),description:clean(t.description,1200),audio_url:clean(t.stream_url||t.file,2000),cover_url:clean(t.cover_url||t.cover,2000)||null,updated_at:safeDate(t.updated_at),type:'music',source:'UrbanaTV'})).filter(t=>t.title && /^https:\\/\\//i.test(t.audio_url));
+    return (Array.isArray(data.tracks)?data.tracks:[]).map(t=>({id:clean(t.id,100),title:clean(t.title,180),artist:clean(t.artist,160),description:clean(t.description,1200),audio_url:clean(t.stream_url||t.file,2000),cover_url:clean(t.cover_url||t.cover,2000)||null,updated_at:safeDate(t.updated_at),type:'music',source:'UrbanaTV'})).filter(t=>t.title && /^https:\/\//i.test(t.audio_url));
   } catch { return []; }
 }
 function makeRss(items) {
