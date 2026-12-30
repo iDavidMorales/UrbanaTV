@@ -173,7 +173,7 @@
     const dl = document.createElement('button');
     dl.type = 'button';
     dl.textContent = '⬇ Descargar JSON';
-    dl.style.cssText = 'background:#d5ff36;color:#111;border:0;border-radius:9px;padding:11px 15px;font-weight:800;cursor:pointer';
+    dl.style.cssText = 'background:#f48024;color:#111;border:0;border-radius:9px;padding:11px 15px;font-weight:800;cursor:pointer';
     dl.addEventListener('click', () => downloadJson(object, fileName));
     const cp = document.createElement('button');
     cp.type = 'button';
@@ -202,7 +202,7 @@
         a.target = '_blank';
         a.rel = 'noopener';
         a.textContent = targetFile;
-        a.style.color = '#d5ff36';
+        a.style.color = '#f48024';
         li.append(a, document.createTextNode(' en GitHub.'));
       } else {
         li.textContent = t;
@@ -223,7 +223,7 @@
     container.append(head);
     for (const draft of list) {
       const row = document.createElement('div');
-      row.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid #343437;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#141416';
+      row.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid #39424c;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#141416';
       const info = document.createElement('span');
       info.style.cssText = 'flex:1;min-width:180px';
       const name = document.createElement('strong');

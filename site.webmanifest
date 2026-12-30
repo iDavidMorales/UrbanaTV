@@ -5,8 +5,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#09090a",
-  "theme_color": "#09090a",
+  "background_color": "#14171a",
+  "theme_color": "#14171a",
   "icons": [
     {
       "src": "/assets/urbanatv-app-icon.svg",
